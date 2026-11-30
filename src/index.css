@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: #fff9f2;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(255, 181, 158, 0.35), transparent 42%),
+    radial-gradient(circle at 88% 12%, rgba(123, 211, 182, 0.28), transparent 40%),
+    radial-gradient(circle at 50% 100%, rgba(255, 224, 138, 0.28), transparent 45%);
+  color: #201a17;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold transition
+      focus:outline-none focus-visible:ring-4 focus-visible:ring-coral/30 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-primary {
+    @apply btn bg-coral text-white shadow-soft hover:-translate-y-0.5 hover:bg-[#ff5a4c] active:translate-y-0;
+  }
+
+  .btn-ghost {
+    @apply btn border border-ink/10 bg-white/70 text-ink hover:bg-white;
+  }
+
+  .field {
+    @apply w-full rounded-2xl border border-ink/10 bg-white px-4 py-3 text-ink outline-none
+      transition placeholder:text-ink/35 focus:border-coral focus:ring-4 focus:ring-coral/15;
+  }
+}
